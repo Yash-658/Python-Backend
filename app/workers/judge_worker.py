@@ -133,3 +133,6 @@ if __name__ == "__main__":              # This condition checks whether the Pyth
     )
 
     worker.work()
+
+
+# python -m app.workers.judge_worker   USE THIS COMMAND TO START JUDGE WORKER
