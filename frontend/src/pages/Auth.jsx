@@ -1,8 +1,11 @@
 import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext'
+import useAuth from '../hooks/useAuth'
 import { getApiError } from '../api/axios'
 import { ErrorMessage } from '../components/Feedback'
+import Button from '../components/Button'
+import { FormField, Input } from '../components/FormControls'
+import { Badge } from '../components/Surface'
 
 export function Login() {
   const { token, login } = useAuth()
@@ -27,17 +30,26 @@ export function Login() {
   }
 
   return (
-    <AuthCard title="Sign in">
-      <form onSubmit={submit} className="space-y-4">
-        <Field label="Username" value={form.username} onChange={(value) => setForm({ ...form, username: value })} />
-        <Field label="Password" type="password" value={form.password} onChange={(value) => setForm({ ...form, password: value })} />
+    <AuthShell
+      title="Welcome back"
+      subtitle="Sign in to pick up where you left off."
+      footer={<>New to the platform? <Link className="font-medium text-brand hover:text-copy" to="/register">Create an account</Link></>}
+    >
+      <form onSubmit={submit} className="space-y-5">
+        <FormField id="username" label="Username" required>
+          <Input id="username" autoComplete="username" required value={form.username}
+            onChange={(event) => setForm({ ...form, username: event.target.value })} />
+        </FormField>
+        <FormField id="password" label="Password" required>
+          <Input id="password" type="password" autoComplete="current-password" required value={form.password}
+            onChange={(event) => setForm({ ...form, password: event.target.value })} />
+        </FormField>
         <ErrorMessage message={error} />
-        <button disabled={busy} className="w-full rounded-md bg-violet-600 px-4 py-2 font-medium hover:bg-violet-500 disabled:opacity-50">
-          {busy ? 'Signing in...' : 'Sign in'}
-        </button>
+        <Button type="submit" disabled={busy} className="w-full">
+          {busy ? 'Signing in…' : 'Sign in'}
+        </Button>
       </form>
-      <p className="mt-4 text-center text-sm text-zinc-400">No account? <Link className="text-violet-400" to="/register">Register</Link></p>
-    </AuthCard>
+    </AuthShell>
   )
 }
 
@@ -64,38 +76,69 @@ export function Register() {
   }
 
   return (
-    <AuthCard title="Create account">
-      <form onSubmit={submit} className="space-y-4">
-        <Field label="Username" value={form.username} onChange={(value) => setForm({ ...form, username: value })} />
-        <Field label="Email" type="email" value={form.email} onChange={(value) => setForm({ ...form, email: value })} />
-        <Field label="Password" type="password" value={form.password} onChange={(value) => setForm({ ...form, password: value })} />
+    <AuthShell
+      title="Create your account"
+      subtitle="A focused space to practice, submit, and track your solutions."
+      footer={<>Already registered? <Link className="font-medium text-brand hover:text-copy" to="/login">Sign in</Link></>}
+    >
+      <form onSubmit={submit} className="space-y-5">
+        <FormField id="register-username" label="Username" required>
+          <Input id="register-username" autoComplete="username" required value={form.username}
+            onChange={(event) => setForm({ ...form, username: event.target.value })} />
+        </FormField>
+        <FormField id="register-email" label="Email address" required>
+          <Input id="register-email" type="email" autoComplete="email" required value={form.email}
+            onChange={(event) => setForm({ ...form, email: event.target.value })} />
+        </FormField>
+        <FormField id="register-password" label="Password" required>
+          <Input id="register-password" type="password" autoComplete="new-password" required value={form.password}
+            onChange={(event) => setForm({ ...form, password: event.target.value })} />
+        </FormField>
         <ErrorMessage message={error} />
-        <button disabled={busy} className="w-full rounded-md bg-violet-600 px-4 py-2 font-medium hover:bg-violet-500 disabled:opacity-50">
-          {busy ? 'Creating...' : 'Register'}
-        </button>
+        <Button type="submit" disabled={busy} className="w-full">
+          {busy ? 'Creating account…' : 'Create account'}
+        </Button>
       </form>
-      <p className="mt-4 text-center text-sm text-zinc-400">Already have an account? <Link className="text-violet-400" to="/login">Sign in</Link></p>
-    </AuthCard>
+    </AuthShell>
   )
 }
 
-function AuthCard({ title, children }) {
+function AuthShell({ title, subtitle, footer, children }) {
   return (
-    <div className="grid min-h-screen place-items-center bg-zinc-950 px-4 text-zinc-100">
-      <div className="w-full max-w-md rounded-xl border border-zinc-800 bg-zinc-900 p-6">
-        <h1 className="mb-6 text-2xl font-semibold">{title}</h1>
-        {children}
-      </div>
+    <div className="grid min-h-screen bg-app lg:grid-cols-[1.05fr_0.95fr]">
+      <aside className="relative hidden overflow-hidden border-r border-line px-12 py-10 lg:flex lg:flex-col lg:justify-between xl:px-20">
+        <Link to="/login" className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-copy">
+          <span className="grid h-8 w-8 place-items-center rounded-md bg-brand font-mono text-sm font-bold text-app">{"</>"}</span>
+          CodePlatform
+        </Link>
+        <div className="relative z-10 max-w-xl py-16">
+          <Badge tone="brand">Focused practice</Badge>
+          <h2 className="mt-6 text-4xl font-semibold leading-tight tracking-tight text-copy xl:text-5xl">
+            Make your next solution your best one.
+          </h2>
+          <p className="mt-5 max-w-md text-base leading-7 text-muted">
+            Work through coding problems, submit Python solutions, and follow your judging results.
+          </p>
+        </div>
+        <p className="text-xs text-subtle">A simple workspace for learning by solving.</p>
+        <div className="pointer-events-none absolute -right-36 top-1/3 h-96 w-96 rounded-full border border-brand/10" />
+        <div className="pointer-events-none absolute -right-24 top-[37%] h-72 w-72 rounded-full border border-brand/10" />
+      </aside>
+      <main className="flex min-h-screen items-center justify-center px-5 py-10 sm:px-8">
+        <div className="w-full max-w-[410px]">
+          <Link to="/login" className="mb-10 flex items-center gap-2.5 text-sm font-semibold tracking-tight text-copy lg:hidden">
+            <span className="grid h-8 w-8 place-items-center rounded-md bg-brand font-mono text-sm font-bold text-app">{"</>"}</span>
+            CodePlatform
+          </Link>
+          <div className="mb-8">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-brand">Your workspace</p>
+            <h1 className="text-2xl font-semibold tracking-tight text-copy">{title}</h1>
+            <p className="mt-2 text-sm leading-6 text-muted">{subtitle}</p>
+          </div>
+          {children}
+          <p className="mt-7 text-center text-sm text-muted">{footer}</p>
+        </div>
+      </main>
     </div>
-  )
-}
-
-function Field({ label, type = 'text', value, onChange }) {
-  return (
-    <label className="block text-sm text-zinc-300">
-      {label}
-      <input required type={type} value={value} onChange={(event) => onChange(event.target.value)}
-        className="mt-2 w-full rounded-md border border-zinc-700 bg-zinc-950 px-3 py-2 outline-none focus:border-violet-500" />
-    </label>
   )
 }

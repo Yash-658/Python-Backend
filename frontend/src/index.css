@@ -1,13 +1,80 @@
 @import "tailwindcss";
 
-:root {
-  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  color: #e5e7eb;
-  background: #09090b;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+@theme {
+  --color-app: #0b0e13;
+  --color-panel: #11161e;
+  --color-panel-raised: #171e28;
+  --color-line: #28313d;
+  --color-copy: #e7edf5;
+  --color-muted: #9aa7b6;
+  --color-subtle: #677586;
+  --color-brand: #75d6b3;
+  --color-brand-strong: #3bb88e;
+  --color-info: #85a9ff;
+  --color-good: #78d7ae;
+  --color-warn: #f0c674;
+  --color-bad: #f18e8e;
 }
 
-* { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; min-height: 100vh; }
-button, input, textarea, select { font: inherit; }
+:root {
+  color-scheme: dark;
+  font-family: Inter, "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  color: var(--color-copy);
+  background: var(--color-app);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% -18%, rgb(117 214 179 / 8%), transparent 48%),
+    var(--color-app);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+::selection {
+  color: #07120e;
+  background: var(--color-brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
