@@ -8,6 +8,7 @@ import { Loading, ErrorMessage, EmptyState } from '../components/Feedback'
 const terminalStatuses = new Set([
   'accepted', 'wrong_answer', 'runtime_error', 'time_limit_exceeded', 'no_test_cases', 'judge_error',
 ])
+const diagnosticErrorStatuses = new Set(['runtime_error', 'time_limit_exceeded', 'judge_error'])
 
 export default function ProblemDetails() {
   const { problemId } = useParams()
@@ -95,6 +96,8 @@ export default function ProblemDetails() {
 }
 
 export function SubmissionResult({ submission }) {
+  const missingError = diagnosticErrorStatuses.has(submission.status) && !submission.error_message
+
   return (
     <div className="mt-4 rounded-md border border-zinc-800 p-4 text-sm">
       <div className="flex justify-between"><strong>Status</strong><span>{submission.status}</span></div>
@@ -105,6 +108,7 @@ export function SubmissionResult({ submission }) {
       {submission.memory_used != null &&
         <div className="mt-2 flex justify-between"><strong>Memory</strong><span>{submission.memory_used} MB</span></div>}
       {submission.error_message && <pre className="mt-3 whitespace-pre-wrap rounded bg-zinc-950 p-3 text-red-300">{submission.error_message}</pre>}
+      {missingError && <p className="mt-3 text-amber-300">The judge did not return diagnostic details for this error.</p>}
     </div>
   )
 }
