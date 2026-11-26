@@ -54,4 +54,6 @@ TO DO:
 >> utils/	   Reusable helper functions
 >> queue.py	   Redis connection and queue configuration
 
-CHECK PYTHON BACKEND PROJECT HANDOFF NOTES BEFORE CONTINUING THIS PROJECT~
+for frontend- npm.cmd run dev
+for backend- fastapi dev main.py
+for worker- python -m app.workers.judge_worker
