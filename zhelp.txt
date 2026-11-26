@@ -54,6 +54,15 @@ TO DO:
 >> utils/	   Reusable helper functions
 >> queue.py	   Redis connection and queue configuration
 
-for frontend- npm.cmd run dev
-for backend- fastapi dev main.py
-for worker- python -m app.workers.judge_worker
+for frontend- 
+cd "C:\Users\DELL\Desktop\Python Backend\frontend" 
+npm.cmd run dev
+
+for backend- 
+fastapi dev main.py
+
+for worker- (OPEN DOCKER AND ENABLE REDIS)
+python -m app.workers.judge_worker
+
+a, b = map(int, input().split())
+print(a + b)
