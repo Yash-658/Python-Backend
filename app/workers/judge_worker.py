@@ -106,6 +106,7 @@ def judge_submission_job(submission_id: int) -> None:
         submission.total_test_cases = verdict.total_test_cases
         submission.execution_time = verdict.execution_time
         submission.memory_used = verdict.memory_used
+        submission.error_message = verdict.error_message
 
         db.commit()
 

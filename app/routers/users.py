@@ -69,6 +69,13 @@ async def login_user(
         "access_token": access_token,
         "token_type": "bearer"             # jwt is a bearer token, i.e anyone with a token can get access as this user~
     }
+
+
+@router.get("/me", response_model=UserResponse)
+async def get_current_profile(
+    current_user: UserDB = Depends(get_current_user)
+):
+    return current_user
         
 
 @router.get("", response_model=list[UserResponse])     

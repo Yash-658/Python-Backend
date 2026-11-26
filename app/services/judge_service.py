@@ -10,6 +10,7 @@ class SubmissionJudgeResult:
     total_test_cases: int
     execution_time: float
     memory_used: float | None
+    error_message: str | None = None
 
 def normalize_output(output: str) -> str:
     return output.strip()
@@ -47,6 +48,7 @@ def judge_submission(code: str, test_cases: list[TestCaseDB]) -> SubmissionJudge
     first_failure_status = None
     total_execution_time = 0
     maxm_memory_used: float | None = None
+    error_message: str | None = None
     
     for test_case in test_cases:
         result = judge_test_case(
@@ -65,6 +67,7 @@ def judge_submission(code: str, test_cases: list[TestCaseDB]) -> SubmissionJudge
             
         elif first_failure_status is None:
             first_failure_status = result.status
+            error_message = result.error
 
     if total_test_cases == 0:
         final_status = "no_test_cases"
@@ -76,5 +79,6 @@ def judge_submission(code: str, test_cases: list[TestCaseDB]) -> SubmissionJudge
         passed_test_cases=passed_test_cases,
         total_test_cases=total_test_cases,
         execution_time=round(total_execution_time, 2),
-        memory_used = maxm_memory_used
+        memory_used = maxm_memory_used,
+        error_message=error_message
     )
