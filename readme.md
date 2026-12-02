@@ -224,11 +224,3 @@ npm run dev
 * **Whitespace Normalization:** Leading and trailing whitespace is stripped before comparing actual and expected outputs.
 
 * **OS Considerations:** Local development worker scripts target Windows compatibility; production deployments should run standard RQ workers on a Linux host.
-
-## Authors & Acknowledgements
-
-* **Yash Raghuwanshi** (`EN23CS3011153`)
-
-* **Chavvi Raghuvanshi** (`EN23EL301028`)
-
-* **Project Guide:** Prof. Diptanshu Pandya — Department of Computer Science & Engineering, Medicaps University, Indore
